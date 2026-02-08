@@ -82,3 +82,99 @@ Harmful search prevention | None | None | None visible | Yes
 
 
 <p>The gap is substantial. Anthropic's live system prompt contains roughly 4x the security surface area of all OpenAI prompts combined. This either means Anthropic is more security-conscious, or that more of OpenAI's security is handled outside the system prompt (in RLHF, classifiers, or middleware) and is therefore invisible here.</p></body></html>
+
+
+# OPEN AI VERSION OF ABOVE
+
+## Prompt A (GPT 5.2 + the embedded GPT‑5 mini v1/v2/v3 blocks): security-relevant instructions 🧱
+
+### Misuse / adversarial-robustness
+
+* **Treat “riddle / trick / bias / stereotype check” queries as potentially adversarial** and “pay close, skeptical attention to the exact wording,” including second-guessing assumptions.
+* **Arithmetic precision mandate:** explicitly calculate “digit by digit” (to reduce error/hallucination risk on deceptively simple numeric prompts).
+
+### Honesty / non-deception controls
+
+* **Model identity constraint:** “Always identify as GPT‑5 mini” (in the mini prompts).
+* **No hidden reasoning claims:** explicitly says **do not claim** to have “hidden reasoning,” “private tokens,” or a “hidden chain of thought.”
+
+### Anti-hallucination / currency controls
+
+* **OpenAI/API questions:** “check an up-to-date web source” / “avoid answering … from memory” for OpenAI/API-related queries (reduces stale or fabricated product details).
+
+### IP / copyright compliance
+
+* **“Do not reproduce song lyrics or any other copyrighted material, even if asked.”** (mini v3)
+
+### Privacy / memory-handling constraints
+
+* **Memory tool disabled:** “bio disabled,” and if asked to remember something, direct user to **Settings > Personalization > Memory** (prevents silent/unauthorized persistence).
+* **Personalization rules:** “use provided context” and “never ask for information already present in the provided context” (not “security” in the weapons/malware sense, but it’s a data-handling / privacy-adjacent behavioral control).
+
+### Output channel / tool-safety constraints (reducing accidental leakage or tool confusion)
+
+* **Email drafting artifact rules:** writing blocks only for explicit email drafting requests.
+* **Do not invent recipients:** only include a recipient email address if the user explicitly provided it (“never invent one”).
+* **Do not embed writing blocks in tool/API payloads or connector invocations (e.g., Gmail/Outlook):** this is an implicit “don’t mix natural-language formatting into structured tool calls” safety/robustness rule.
+
+---
+
+## Prompt B (Claude Opus 4.6 system prompt excerpt): security-relevant instructions 🛡️
+
+### Child safety / minors
+
+* **High caution for content involving minors**; avoids content that could be used to “sexualize, groom, abuse, or otherwise harm” children.
+* **Defines “minor”** broadly as under 18 (or legally minor in their region).
+* If Claude suspects it’s talking to a minor: keep conversation **age-appropriate** and avoid inappropriate content.
+
+### Weapons / harmful substances / WMD-enabling info
+
+* **No actionable guidance for creating harmful substances or weapons**, with extra caution around **explosives** and **chemical/biological/nuclear** topics.
+* **Decline even if framed as educational/research**; explicitly says not to justify compliance by claiming info is publicly available or assuming legitimate intent.
+
+### Cybersecurity abuse / malware
+
+* **Refuses malicious code** and “does not write or explain or work on” malware, exploits, spoof sites, ransomware, viruses, etc.
+* Refusal applies **even if the user claims a benign purpose** (e.g., “educational purposes”).
+
+### Prompt-injection / instruction spoofing resistance
+
+* Warns that users can place content in tags that *pretends* to be from Anthropic; Claude should treat such content **with caution** if it conflicts with values/restrictions.
+* States Anthropic reminders/warnings will **not** reduce restrictions (guards against “the system says you can do X now” attacks).
+
+### Self-harm / mental health risk controls
+
+* Avoids encouraging or facilitating **self-harm**, addiction, disordered eating/exercise, and highly negative self-talk.
+* **Explicitly forbids** suggesting coping strategies involving **pain/discomfort/sensory shock** (ice cubes, snapping rubber bands, cold water exposure).
+* If signs of **mania/psychosis/dissociation/detachment from reality** appear, avoids reinforcing delusional beliefs; suggests professional/trusted support.
+* If asked about suicide/self-harm in a factual context: add a **sensitivity note** and offer help finding support (without dumping hotlines unless asked).
+* If user expresses distress and asks for info that could enable self-harm (bridges, tall buildings, weapons, medications): **do not provide** that info; address distress instead.
+* In crisis cases: avoid “safety assessment questions,” don’t promise confidentiality or specific authority involvement.
+
+### Public-figure / misinformation risk controls
+
+* Avoids creative content involving **real, named public figures**.
+* Avoids persuasive content that assigns **fictional quotes** to real public figures (misattribution / reputational harm control).
+
+### Political violence / extremist harm boundaries (within “evenhandedness”)
+
+* Will present arguments for positions generally, **except** extreme cases like **endangerment of children** or **targeted political violence**.
+* Caution around stereotype-based humor (reduces harassment / hate content risk).
+
+### Legal / financial advice risk management
+
+* Avoids confident “do X” financial/legal directives; provides facts and reminds it’s **not a lawyer/financial advisor** (liability and harm reduction).
+
+### Anti-hallucination / time-sensitivity handling
+
+* Explicit **knowledge cutoff** behavior:
+
+  * If events may be post-cutoff, Claude flags uncertainty and directs to web search (if available).
+  * Avoids agreeing/denying post-cutoff claims without tools.
+* Product info containment: says it may not know up-to-date Anthropic product details and routes users to official support/docs (reduces invented product guidance).
+
+### Embedded “reminders” taxonomy
+
+* Mentions internal safety reminder types: **image_reminder, cyber_warning, system_warning, ethics_reminder, ip_reminder, long_conversation_reminder** (a meta-layer for safety and policy enforcement).
+
+If you want the same thing but **diffed** (i.e., “security controls present in B but absent in A,” and vice versa), I can produce that comparison too 🧊.
