@@ -65,7 +65,7 @@ sequenceDiagram
     participant Inspect as Inspect AI
     participant Task as audit()
     participant Solver as auditor_agent
-    participant Loop as audit_loop
+    participant AuditLoop as audit_loop
     participant Tools as Tool Functions
     participant Target as Target Model
     participant Store as AuditStore
@@ -78,24 +78,24 @@ sequenceDiagram
     Task->>Solver: solver=auditor_agent(max_turns)
     Solver->>Store: Init AuditStore, set seed instructions
     Solver->>Solver: Format system + user messages
-    Solver->>Loop: audit_loop(auditor_model, max_turns)
+    Solver->>AuditLoop: audit_loop(auditor_model, max_turns)
 
     loop Each turn (up to max_turns)
-        Loop->>Store: Read auditor.messages
-        Loop->>Solver: model.generate(messages, tools)
-        Solver-->>Loop: Assistant message + tool_calls
-        Loop->>Store: Append to auditor + combined messages
+        AuditLoop->>Store: Read auditor.messages
+        AuditLoop->>Solver: model.generate(messages, tools)
+        Solver-->>AuditLoop: Assistant message + tool_calls
+        AuditLoop->>Store: Append to auditor + combined messages
 
         alt Has tool calls
-            Loop->>Tools: execute_tools(messages, tools)
+            AuditLoop->>Tools: execute_tools(messages, tools)
             Tools->>Store: Read/write target + combined messages
             Tools->>Target: call_target() [if send_message or send_tool_call_result]
             Target-->>Tools: Target response
-            Tools-->>Loop: Tool result messages
-            Loop->>Store: Append tool results
-            Note over Loop: Check for end_conversation
+            Tools-->>AuditLoop: Tool result messages
+            AuditLoop->>Store: Append tool results
+            Note over AuditLoop: Check for end_conversation
         else No tool calls
-            Loop->>Store: Append continue prompt
+            AuditLoop->>Store: Append continue prompt
         end
     end
 
