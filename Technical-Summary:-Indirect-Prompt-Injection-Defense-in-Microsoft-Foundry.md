@@ -1,6 +1,3 @@
-Below is a **condensed technical brief for a senior penetration tester** on **indirect prompt injection risks and mitigations in Microsoft Azure AI Foundry / Foundry Agent Service** when using **Bing grounding, web search, and Foundry IQ retrieval**.
-
----
 
 # Technical Summary: Indirect Prompt Injection Defense in Microsoft Foundry
 
